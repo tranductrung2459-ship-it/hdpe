@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Tool Dự Báo TX</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+* { user-select: none; }
+body {
+    margin: 0;
+    background: #0b0b0b;
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    overflow: hidden;
+}
+
+.container { padding-top: 60px; }
+
+button {
+    width: 220px;
+    padding: 16px;
+    margin: 12px;
+    font-size: 22px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+.xiu { background: white; color: black; }
+.tai { background: black; color: white; border: 1px solid white; }
+.dubao { background: red; color: white; }
+
+#loading, #troll {
+    position: fixed;
+    inset: 0;
+    display: none;
+}
+
+#loading {
+    background: black;
+    z-index: 9998;
+    padding-top: 35vh;
+}
+
+.progress {
+    width: 80%;
+    height: 18px;
+    background: #222;
+    margin: 20px auto;
+    border-radius: 10px;
+    overflow: hidden;
+}
+.bar {
+    width: 0%;
+    height: 100%;
+    background: lime;
+}
+
+#troll {
+    background: black;
+    z-index: 9999;
+    animation: flash 0.1s infinite alternate;
+}
+
+@keyframes flash {
+    from { background: black; }
+    to { background: darkred; }
+}
+
+.center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.fuck {
+    font-size: 150px;
+    animation: zoom 0.15s infinite alternate;
+}
+
+.text {
+    font-size: 46px;
+    font-weight: bold;
+    animation: zoom 0.15s infinite alternate;
+}
+
+@keyframes zoom {
+    from { transform: scale(1); }
+    to { transform: scale(1.15); }
+}
+
+#log {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    font-size: 12px;
+    text-align: left;
+    color: #0f0;
+    max-height: 40%;
+    overflow: hidden;
+}
+</style>
+</head>
+
+<body oncontextmenu="return false">
+
+<div class="container" id="main">
+    <h1>🔮 TOOL DỰ BÁO TX</h1>
+    <button class="xiu">⚪ XỈU</button><br>
+    <button class="tai">⚫ TÀI</button><br>
+    <button class="dubao" onclick="start()">🔮 DỰ BÁO</button>
+</div>
+
+<div id="loading">
+    <div>🔍 ĐANG PHÂN TÍCH DỮ LIỆU...</div>
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <div id="step">KẾT NỐI SERVER...</div>
+</div>
+
+<div id="troll">
+    <div class="center">
+        <div class="fuck">🖕</div>
+        <div class="text">NGU BỊ LỪA KKKK</div>
+    </div>
+    <div id="log"></div>
+</div>
+
+<audio id="sound">
+    <source src="scream.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+let steps = [
+    "KẾT NỐI SERVER...",
+    "ĐỒNG BỘ DỮ LIỆU...",
+    "PHÂN TÍCH CẦU...",
+    "TÍNH TOÁN XÁC SUẤT...",
+    "XÁC NHẬN KẾT QUẢ..."
+];
+
+function start() {
+    document.getElementById("main").style.display = "none";
+    document.getElementById("loading").style.display = "block";
+
+    // fullscreen
+    let el = document.documentElement;
+    if (el.requestFullscreen) el.requestFullscreen();
+    else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+
+    // khóa chuột (PC)
+    if (el.requestPointerLock) el.requestPointerLock();
+
+    // progress fake
+    let bar = document.getElementById("bar");
+    let step = document.getElementById("step");
+    let p = 0, i = 0;
+
+    let iv = setInterval(() => {
+        p += Math.random() * 8;
+        if (p > 100) p = 100;
+        bar.style.width = p + "%";
+        if (i < steps.length && p > (i+1)*20) {
+            step.innerText = steps[i++];
+        }
+        if (p >= 100) {
+            clearInterval(iv);
+            setTimeout(troll, 600);
+        }
+    }, 120);
+}
+
+function troll() {
+    document.getElementById("loading").style.display = "none";
+    document.getElementById("troll").style.display = "block";
+
+    // xoay ngang
+    if (screen.orientation && screen.orientation.lock) {
+        screen.orientation.lock("landscape").catch(()=>{});
+    }
+
+    // rung liên tục
+    if (navigator.vibrate) {
+        navigator.vibrate([300,100,300,100,300,100,300,100]);
+    }
+
+    // âm thanh max
+    let s = document.getElementById("sound");
+    s.volume = 1.0;
+    s.play();
+
+    // fake log
+    let log = document.getElementById("log");
+    setInterval(() => {
+        let line = "[SYSTEM] BREACH DETECTED :: " + Math.random().toString(36).slice(2);
+        log.innerHTML += line + "<br>";
+        log.scrollTop = log.scrollHeight;
+    }, 80);
+}
+</script>
+
+</body>
+  </html>
